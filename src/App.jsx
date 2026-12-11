@@ -4,12 +4,39 @@ import BookingModal from './components/BookingModal'
 import { CATEGORIES, REGIONS, conditionsFor } from './data/regions'
 import { CLINIC } from './data/clinic'
 
-// Until the WhatsApp number is confirmed, WhatsApp links fall back to the contact section.
+// Until the WhatsApp number is set, WhatsApp links fall back to the contact section.
 const whatsappLink = CLINIC.whatsapp
   ? `https://wa.me/${CLINIC.whatsapp}?text=${encodeURIComponent(
       `Hello ${CLINIC.name}, I would like to know about a consultation.`,
     )}`
   : '#visit'
+
+const FAQ = [
+  {
+    q: 'What is Unani medicine?',
+    a: 'Unani is a traditional system of medicine that developed over centuries across the Greek, Arab and Indian medical traditions. At Nature Medi-Cure it is practised through clinical consultation, a history of your symptoms and a treatment plan made for you.',
+  },
+  {
+    q: 'How do I book a consultation?',
+    a: 'Tap the area of the body that bothers you, tick the concerns that match, and send the request. Your details reach the clinic on WhatsApp. You can also message or call the clinic directly.',
+  },
+  {
+    q: 'Where is Nature Medi-Cure located?',
+    a: `The clinic is in ${CLINIC.location}. Consultation timings are confirmed when you call or WhatsApp the clinic.`,
+  },
+  {
+    q: 'Which conditions are treated?',
+    a: 'Common concerns include joint and back pain, digestive problems such as acidity and gastritis, respiratory and allergy complaints, kidney and urinary concerns, liver and metabolic health, skin conditions, varicose veins, headaches and nerve-related symptoms.',
+  },
+  {
+    q: 'Does an online request mean a diagnosis?',
+    a: 'No. A request is a way to book a consultation. Diagnosis and treatment happen only after the doctor has assessed you in person.',
+  },
+  {
+    q: 'What should I do in an emergency?',
+    a: 'Do not wait for a booking. For chest pain, breathlessness, heavy bleeding, sudden weakness or confusion, call 108 or 112 immediately.',
+  },
+]
 
 export default function App() {
   const [selected, setSelected] = useState(null)
@@ -37,17 +64,18 @@ export default function App() {
     <>
       <header className="site-header">
         <div className="wrap nav">
-          <a className="brand" href="#top">
-            <span className="mark" aria-hidden="true">UH</span>
+          <a className="brand" href="#top" aria-label="Nature Medi-Cure home">
+            <img src="./logo.jpg" alt="Nature Medi-Cure logo" />
             <span>
-              <strong>UNANI HERITAGE</strong>
+              <strong>NATURE MEDI-CURE</strong>
               <small>{CLINIC.tagline}</small>
             </span>
           </a>
           <nav aria-label="Main">
             <a href="#body-map">Find your concern</a>
-            <a href="#legacy">Our legacy</a>
+            <a href="#about">About</a>
             <a href="#conditions">Conditions</a>
+            <a href="#faq">FAQ</a>
             <a href="#visit">Visit</a>
           </nav>
           <button className="btn gold small" onClick={openBooking}>Book consultation</button>
@@ -59,17 +87,17 @@ export default function App() {
           <div className="wrap hero-grid">
             <div className="hero-copy">
               <div className="eyebrow">Unani consultation · Pernambut, Tamil Nadu</div>
-              <h1>Where does it hurt?<br /><span>Tap it. We'll take it from there.</span></h1>
+              <h1>Where does it hurt?<br /><span>Start with the body map.</span></h1>
               <p className="lead">
-                Find the part of the body that is bothering you on the figure, tick the concerns that match, and send a
-                consultation request to {CLINIC.doctor} in a few taps.
+                Tap the area that bothers you, choose the concerns that match, and send a consultation request to{' '}
+                {CLINIC.doctor}
               </p>
               <div className="hero-actions">
                 <button className="btn gold" onClick={openBooking}>Book a consultation</button>
                 <a className="btn ghost dark" href={whatsappLink} target="_blank" rel="noopener noreferrer">Ask on WhatsApp</a>
               </div>
               <ol className="steps">
-                <li><b>1</b> Tap a glowing point</li>
+                <li><b>1</b> Tap the area</li>
                 <li><b>2</b> Pick your concerns</li>
                 <li><b>3</b> Send your request</li>
               </ol>
@@ -80,7 +108,9 @@ export default function App() {
               <div className="panel" aria-live="polite">
                 {!region && (
                   <p className="muted">
-                    {hoverLabel ? `Click to see concerns for ${REGIONS.find((r) => r.id === hoverLabel)?.label}.` : 'Select a body area above or choose one below to see related concerns.'}
+                    {hoverLabel
+                      ? `Click to see concerns for ${REGIONS.find((r) => r.id === hoverLabel)?.label}.`
+                      : 'Select a body area on the figure, or choose one below, to see related concerns.'}
                   </p>
                 )}
                 {region && (
@@ -118,38 +148,38 @@ export default function App() {
           </div>
         </section>
 
-        <section id="legacy" className="story">
-          <div className="wrap story-grid">
+        <section id="about">
+          <div className="wrap about-grid">
             <div>
-              <div className="eyebrow">Our legacy · Three generations</div>
-              <h2>Knowledge that is carried forward with care.</h2>
+              <div className="eyebrow">About the clinic</div>
+              <h2>Traditional Unani care, explained clearly.</h2>
               <p className="lead">
-                Some knowledge is too valuable to be lost with time. Our family's Unani heritage began with the late
-                <b> Dr. Hakeem Mubarak Ali of Pernambut</b>, whose clinical experience and traditional formulations form
-                the foundation of this practice.
-              </p>
-              <p>
-                He passed his knowledge to his son, <b>Dr. Hakeem Noorul Ameen</b>, who continued the tradition. Today,
-                <b> {CLINIC.doctor}</b>, carries it forward with consultation, documentation and a commitment to patient safety.
+                Nature Medi-Cure is a Unani clinic in Pernambut, Vellore district. It is led by {CLINIC.doctor}, who
+                combines traditional Unani knowledge with careful consultation and follow-up.
               </p>
             </div>
-            <div className="generations">
-              <div className="tile"><span className="tag">First generation</span><h3>Late Dr. Hakeem Mubarak Ali</h3><p>Pernambut · the family knowledge and formulation legacy.</p></div>
-              <div className="tile"><span className="tag">Second generation</span><h3>Dr. Hakeem Noorul Ameen</h3><p>Preserving and carrying forward the knowledge passed through the family.</p></div>
-              <div className="tile"><span className="tag">Third generation</span><h3>{CLINIC.doctor}</h3><p>Consultation, documentation and bringing the heritage to a new generation.</p></div>
+            <div className="about-text">
+              <p>
+                Every visit starts with listening. We ask about your symptoms, how long they have lasted, and what you have
+                tried so far. We explain what we think is happening and what the options are, then agree a plan that suits you.
+              </p>
+              <p>
+                Unani treatment is not one-size-fits-all. Dosage and advice are personal, and we ask you to tell us about any
+                other medicines you take, because some traditional medicines can interact with them.
+              </p>
             </div>
           </div>
         </section>
 
-        <section className="cream" id="approach">
+        <section className="soft" id="approach">
           <div className="wrap">
-            <div className="eyebrow">How we work</div>
-            <h2>Preserve. Understand. Treat with care.</h2>
+            <div className="eyebrow">How a visit works</div>
+            <h2>Listen. Explain. Treat with care. Follow up.</h2>
             <div className="pillars">
-              <div className="tile"><span className="tag">01 · Assess</span><h3>Listen first</h3><p>Every consultation starts with your history, symptoms and what you have tried so far.</p></div>
-              <div className="tile"><span className="tag">02 · Explain</span><h3>Clear information</h3><p>We explain what we think is going on, what the options are, and what to watch for.</p></div>
-              <div className="tile"><span className="tag">03 · Treat</span><h3>Personal plan</h3><p>Treatment is not one-size-fits-all. Dosage and advice are tailored to you.</p></div>
-              <div className="tile"><span className="tag">04 · Follow up</span><h3>Keep in touch</h3><p>Follow-up and lifestyle guidance support recovery, alongside any necessary tests.</p></div>
+              <div className="tile"><span className="tag">01</span><h3>Listen</h3><p>Your history, symptoms and past treatment come first.</p></div>
+              <div className="tile"><span className="tag">02</span><h3>Explain</h3><p>You hear what we think is going on and what the options are.</p></div>
+              <div className="tile"><span className="tag">03</span><h3>Treat</h3><p>A plan made for you, with clear dosage and advice.</p></div>
+              <div className="tile"><span className="tag">04</span><h3>Follow up</h3><p>Check-ins and lifestyle guidance, with tests when they are needed.</p></div>
             </div>
           </div>
         </section>
@@ -157,7 +187,7 @@ export default function App() {
         <section id="conditions">
           <div className="wrap">
             <div className="eyebrow">Conditions we consult for</div>
-            <h2>Find the area on the map, or browse by concern.</h2>
+            <h2>Find the area on the figure, or browse by concern.</h2>
             <div className="cond-grid">
               {CATEGORIES.map((c) => (
                 <div className="tile cond" key={c.id}>
@@ -169,15 +199,19 @@ export default function App() {
           </div>
         </section>
 
-        <section className="cream" id="public">
-          <div className="wrap">
-            <div className="eyebrow">Good to know</div>
-            <h2>Understanding Unani, beyond the myths.</h2>
-            <div className="myths">
-              <div className="tile"><span className="tag">Myth / fact</span><h3>Unani is more than home remedies.</h3><p>It is an established system of medicine involving clinical consultation and treatment approaches.</p></div>
-              <div className="tile"><span className="tag">Safety</span><h3>Natural does not always mean risk-free.</h3><p>Traditional medicines can have side effects and interactions. Dosage and medical supervision matter.</p></div>
-              <div className="tile"><span className="tag">Timely care</span><h3>Do not delay necessary medical care.</h3><p>Seek timely investigations and emergency care when needed. Do not stop prescribed medicines without advice.</p></div>
-              <div className="tile"><span className="tag">Quality</span><h3>Quality matters.</h3><p>Choose medicines from reliable, appropriately licensed manufacturers and follow professional advice.</p></div>
+        <section className="soft" id="faq">
+          <div className="wrap faq-wrap">
+            <div>
+              <div className="eyebrow">Questions people ask</div>
+              <h2>Frequently asked questions</h2>
+            </div>
+            <div className="faq">
+              {FAQ.map((item) => (
+                <details key={item.q}>
+                  <summary>{item.q}</summary>
+                  <p>{item.a}</p>
+                </details>
+              ))}
             </div>
           </div>
         </section>
@@ -187,10 +221,10 @@ export default function App() {
             <div>
               <div className="eyebrow">Visit & contact</div>
               <h2>Book a consultation.</h2>
-              <p className="lead">Send your request in a few minutes, or message us directly on WhatsApp.</p>
+              <p className="lead">Send your request in a few minutes, or message the clinic directly on WhatsApp.</p>
               <div className="hero-actions">
                 <button className="btn gold" onClick={openBooking}>Book a consultation</button>
-                <a className="btn ghost dark" href={whatsappLink} target="_blank" rel="noopener noreferrer">WhatsApp us</a>
+                <a className="btn ghost" href={whatsappLink} target="_blank" rel="noopener noreferrer">WhatsApp us</a>
               </div>
             </div>
             <div className="contact-card">
@@ -198,8 +232,10 @@ export default function App() {
               <p className="muted">{CLINIC.doctorRole}</p>
               <dl>
                 <dt>Location</dt><dd>{CLINIC.location}</dd>
-                <dt>Phone / WhatsApp</dt><dd>{CLINIC.phoneDisplay ? <a href={`tel:+${CLINIC.whatsapp}`}>{CLINIC.phoneDisplay}</a> : 'To be added'}</dd>
-                <dt>Email</dt><dd>{CLINIC.email ? <a href={`mailto:${CLINIC.email}`}>{CLINIC.email}</a> : 'To be added'}</dd>
+                <dt>Phone / WhatsApp</dt>
+                <dd>{CLINIC.phoneDisplay ? <a href={`tel:+${CLINIC.whatsapp}`}>{CLINIC.phoneDisplay}</a> : 'To be added'}</dd>
+                <dt>Email</dt>
+                <dd>{CLINIC.email ? <a href={`mailto:${CLINIC.email}`}>{CLINIC.email}</a> : 'To be added'}</dd>
                 <dt>Timings</dt><dd>{CLINIC.hours ?? 'Please call or WhatsApp to confirm timings.'}</dd>
               </dl>
             </div>
@@ -220,10 +256,10 @@ export default function App() {
       <footer>
         <div className="wrap foot">
           <div className="brand">
-            <span className="mark" aria-hidden="true">UH</span>
-            <span><strong>UNANI HERITAGE</strong><small>{CLINIC.tagline}</small></span>
+            <img src="./logo.jpg" alt="" />
+            <span><strong>NATURE MEDI-CURE</strong><small>{CLINIC.tagline}</small></span>
           </div>
-          <p>A family-rooted practice preserving traditional Unani knowledge for responsible modern care.</p>
+          <p>Traditional Unani consultation in Pernambut, Tamil Nadu. {CLINIC.doctor}</p>
         </div>
       </footer>
 

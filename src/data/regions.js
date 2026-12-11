@@ -101,22 +101,22 @@ export const CATEGORIES = [
 
 // Body regions on the 3D figure. `pins` are the glowing points (x, y, z) in figure space.
 export const REGIONS = [
-  { id: 'head', label: 'Head', categories: ['neuro'], pins: [[0, 1.9, 0.12]] },
-  { id: 'chest', label: 'Chest & Lungs', categories: ['respiratory'], pins: [[0, 1.4, 0.2]] },
-  { id: 'stomach', label: 'Stomach & Gut', categories: ['gi'], pins: [[0, 1.08, 0.2]] },
-  { id: 'liver', label: 'Liver (upper right abdomen)', categories: ['liver'], pins: [[-0.13, 1.14, 0.16]] },
-  { id: 'kidney', label: 'Kidneys & Urinary tract', categories: ['kidney'], pins: [[-0.27, 1.0, -0.02], [0.27, 1.0, -0.02]] },
-  { id: 'pelvis', label: 'Pelvis & Lower abdomen', categories: ['mens', 'womens', 'anorectal'], pins: [[0, 0.82, 0.19]] },
-  { id: 'spine', label: 'Back & Spine', categories: ['musculo'], pins: [[0, 1.25, -0.22]] },
+  { id: 'head', label: 'Head', categories: ['neuro'], pins: [[0, 1.7, 0.12]] },
+  { id: 'chest', label: 'Chest & Lungs', categories: ['respiratory'], pins: [[0, 1.33, 0.14]] },
+  { id: 'stomach', label: 'Stomach & Gut', categories: ['gi'], pins: [[0, 1.12, 0.14]] },
+  { id: 'liver', label: 'Liver (upper right abdomen)', categories: ['liver'], pins: [[-0.1, 1.16, 0.12]] },
+  { id: 'kidney', label: 'Kidneys & Urinary tract', categories: ['kidney'], pins: [[-0.19, 1.0, -0.03], [0.19, 1.0, -0.03]] },
+  { id: 'pelvis', label: 'Pelvis & Lower abdomen', categories: ['mens', 'womens', 'anorectal'], pins: [[0, 0.94, 0.12]] },
+  { id: 'spine', label: 'Back & Spine', categories: ['musculo'], pins: [[0, 1.25, -0.12]] },
   {
     id: 'joints',
     label: 'Shoulders & Knees',
     categories: ['musculo'],
-    pins: [[-0.38, 1.44, 0.1], [0.38, 1.44, 0.1], [-0.14, 0.28, 0.14], [0.14, 0.28, 0.14]],
+    pins: [[-0.3, 1.44, 0.02], [0.3, 1.44, 0.02], [-0.125, 0.48, 0.07], [0.125, 0.48, 0.07]],
   },
-  { id: 'legs', label: 'Legs & Veins', categories: ['vascular'], pins: [[-0.14, 0.6, 0.14], [0.14, 0.05, 0.12]] },
-  { id: 'feet', label: 'Feet', categories: ['neuro'], pins: [[-0.14, -0.3, 0.16], [0.14, -0.3, 0.16]] },
-  { id: 'skin', label: 'Arms & Skin', categories: ['skin'], pins: [[-0.52, 0.8, 0.12], [0.52, 0.8, 0.12]] },
+  { id: 'legs', label: 'Legs & Veins', categories: ['vascular'], pins: [[-0.12, 0.7, 0.08], [0.12, 0.25, 0.08]] },
+  { id: 'feet', label: 'Feet', categories: ['neuro'], pins: [[-0.125, 0.05, 0.12], [0.125, 0.05, 0.12]] },
+  { id: 'skin', label: 'Arms & Skin', categories: ['skin'], pins: [[-0.4, 0.95, 0.07], [0.4, 0.95, 0.07]] },
 ]
 
 export const conditionsFor = (regionId) => {

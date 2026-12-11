@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Set the live address here once the domain is confirmed, then submit sitemap.xml in Google Search Console and Bing Webmaster Tools.
+# Sitemap: https://YOUR-DOMAIN/sitemap.xml
