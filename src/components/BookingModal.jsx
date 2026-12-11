@@ -92,7 +92,7 @@ export default function BookingModal({ open, onClose, concerns, regionLabel }) {
         <div className="eyebrow">Book a consultation</div>
         <h3 id="booking-title">Choose a day and time</h3>
         <p className="muted small">
-          Your request goes to {CLINIC.doctor} on WhatsApp. The clinic confirms your slot there. This is a booking request, not a diagnosis.
+          Your request goes to the clinic on WhatsApp. The clinic confirms your slot there. This is a booking request, not a diagnosis.
         </p>
 
         <div className="chips">
