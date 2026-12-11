@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { CLINIC } from '../data/clinic'
+import { createBooking } from '../data/bookings'
 
 const EMPTY = { name: '', phone: '', age: '', gender: '', notes: '' }
 const WEEKDAY = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
@@ -28,10 +29,12 @@ export default function BookingModal({ open, onClose, concerns, regionLabel }) {
   const [date, setDate] = useState('')
   const [slot, setSlot] = useState('')
   const [errors, setErrors] = useState({})
+  const [done, setDone] = useState(null) // { record, message } after a successful request
   const days = useMemo(() => availableDays(CLINIC.slots), [])
 
   useEffect(() => {
     if (!open) return
+    setDone(null)
     const onKey = (e) => e.key === 'Escape' && onClose()
     window.addEventListener('keydown', onKey)
     document.body.style.overflow = 'hidden'
@@ -68,21 +71,60 @@ export default function BookingModal({ open, onClose, concerns, regionLabel }) {
       setErrors({ general: 'Online booking is not switched on yet. Please call the clinic directly.' })
       return
     }
+    const record = createBooking({
+      name: form.name.trim(),
+      phone: form.phone.replace(/\s|-/g, ''),
+      age: form.age.trim(),
+      gender: form.gender,
+      area: regionLabel || '',
+      concerns: [...concerns],
+      date: dayLabel,
+      slot,
+      notes: form.notes.trim(),
+    })
     const lines = [
+      `Booking token: ${record.token}`,
       `Hello ${CLINIC.name}, I would like to book a consultation.`,
       '',
-      `Name: ${form.name.trim()}`,
-      `Phone: ${form.phone.trim()}`,
-      form.age && `Age: ${form.age}`,
-      form.gender && `Gender: ${form.gender}`,
-      regionLabel && `Area: ${regionLabel}`,
-      `Concerns: ${concerns.join('; ')}`,
-      `Preferred slot: ${dayLabel}, ${slot}`,
-      form.notes.trim() && `Notes: ${form.notes.trim()}`,
+      `Name: ${record.name}`,
+      `Phone: ${record.phone}`,
+      record.age && `Age: ${record.age}`,
+      record.gender && `Gender: ${record.gender}`,
+      record.area && `Area: ${record.area}`,
+      `Concerns: ${record.concerns.join('; ')}`,
+      `Preferred slot: ${record.date}, ${record.slot}`,
+      record.notes && `Notes: ${record.notes}`,
+      '',
+      'Please confirm the slot.',
     ].filter(Boolean)
-    const url = `https://wa.me/${CLINIC.whatsapp}?text=${encodeURIComponent(lines.join('\n'))}`
+    const message = lines.join('\n')
+    const url = `https://wa.me/${CLINIC.whatsapp}?text=${encodeURIComponent(message)}`
     window.open(url, '_blank', 'noopener,noreferrer')
-    onClose()
+    setDone({ record, message })
+  }
+
+  if (done) {
+    const again = `https://wa.me/${CLINIC.whatsapp}?text=${encodeURIComponent(done.message)}`
+    return (
+      <div className="modal-backdrop" onMouseDown={onClose} role="presentation">
+        <div className="modal confirm" role="dialog" aria-modal="true" aria-labelledby="confirm-title" onMouseDown={(e) => e.stopPropagation()}>
+          <button className="modal-close" onClick={onClose} aria-label="Close">×</button>
+          <div className="eyebrow">Request sent on WhatsApp</div>
+          <h3 id="confirm-title">Your booking token</h3>
+          <div className="token-box" aria-live="polite">{done.record.token}</div>
+          <p className="small">
+            Preferred slot: <b>{done.record.date}, {done.record.slot}</b>
+          </p>
+          <p className="muted small">
+            Keep this token. Show it when you visit. The clinic confirms your slot on WhatsApp. If WhatsApp did not open, use the button below.
+          </p>
+          <div className="modal-actions">
+            <a className="btn ghost" href={again} target="_blank" rel="noopener noreferrer">Open WhatsApp again</a>
+            <button className="btn gold" onClick={onClose}>Done</button>
+          </div>
+        </div>
+      </div>
+    )
   }
 
   return (

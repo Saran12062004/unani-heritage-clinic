@@ -1,4 +1,5 @@
-import { useCallback, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
+import Dashboard from './components/Dashboard'
 import BodyMap from './components/BodyMap'
 import BookingModal from './components/BookingModal'
 import { CATEGORIES, REGIONS, conditionsFor } from './data/regions'
@@ -38,7 +39,7 @@ const FAQ = [
   },
 ]
 
-export default function App() {
+function Site() {
   const [selected, setSelected] = useState(null)
   const [checked, setChecked] = useState([])
   const [modalOpen, setModalOpen] = useState(false)
@@ -287,4 +288,15 @@ export default function App() {
       />
     </>
   )
+}
+
+// Hash routing: #dashboard opens the staff dashboard, everything else is the website.
+export default function App() {
+  const [hash, setHash] = useState(() => window.location.hash)
+  useEffect(() => {
+    const onHash = () => setHash(window.location.hash)
+    window.addEventListener('hashchange', onHash)
+    return () => window.removeEventListener('hashchange', onHash)
+  }, [])
+  return hash === '#dashboard' ? <Dashboard /> : <Site />
 }
