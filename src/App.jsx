@@ -73,6 +73,7 @@ export default function App() {
           </a>
           <nav aria-label="Main">
             <a href="#body-map">Find your concern</a>
+            <a href="#family">Family</a>
             <a href="#about">About</a>
             <a href="#conditions">Conditions</a>
             <a href="#faq">FAQ</a>
@@ -144,6 +145,28 @@ export default function App() {
                   <button key={r.id} className={r.id === selected ? 'on' : ''} onClick={() => pick(r.id)}>{r.label}</button>
                 ))}
               </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="family" className="soft">
+          <div className="wrap family-grid">
+            <div>
+              <div className="eyebrow">Our family legacy · Three generations</div>
+              <h2>Unani knowledge, passed down with care.</h2>
+              <p className="lead">
+                Our family's Unani heritage began with the late <b>Dr. Hakeem Mubarak Ali of Pernambut</b>, whose clinical
+                experience and traditional formulations form the foundation of this practice.
+              </p>
+              <p>
+                He passed his knowledge to his son, <b>Dr. Hakeem Noorul Ameen</b>, who continued the tradition. Today,
+                <b> {CLINIC.doctor}</b>, carries it forward with consultation, documentation and a commitment to patient safety.
+              </p>
+            </div>
+            <div className="generations">
+              <div className="tile"><span className="tag">First generation</span><h3>Late Dr. Hakeem Mubarak Ali</h3><p>Pernambut · the family knowledge and formulation legacy.</p></div>
+              <div className="tile"><span className="tag">Second generation</span><h3>Dr. Hakeem Noorul Ameen</h3><p>Preserved and carried forward the knowledge passed through the family.</p></div>
+              <div className="tile"><span className="tag">Third generation</span><h3>{CLINIC.doctor}</h3><p>Consultation, documentation and bringing the heritage to a new generation.</p></div>
             </div>
           </div>
         </section>

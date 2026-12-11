@@ -219,3 +219,20 @@ footer .brand img { background: #fff; }
 .hero-grid > *, .story-grid > *, .visit-grid > *, .about-grid > *, .faq-wrap > * { min-width: 0; }
 .bodymap, .bodymap-viewer { max-width: 100%; }
 .oa3d-layers { flex-wrap: wrap; justify-content: center; }
+
+/* family section */
+.family-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
+.family-grid .generations { display: grid; gap: 14px; }
+
+/* booking slots */
+.modal .slot-label { font: 12px Arial, sans-serif; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); margin: 18px 0 8px; }
+.day-grid, .slot-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+.day, .slot {
+  border: 1px solid var(--line); background: #fff; color: var(--green); border-radius: 999px;
+  padding: 8px 14px; font: 13px Arial, sans-serif; cursor: pointer;
+}
+.day:hover, .slot:hover { border-color: var(--gold); }
+.day.on, .slot.on { background: var(--green); border-color: var(--green); color: #fff; }
+.modal .grid2 { margin-top: 0; }
+.family-grid .tile h3 { font-size: 18px; }
+@media (max-width: 960px) { .family-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; } }

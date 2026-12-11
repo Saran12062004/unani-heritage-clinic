@@ -1,12 +1,34 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { CLINIC } from '../data/clinic'
 
-const EMPTY = { name: '', phone: '', age: '', gender: '', date: '', time: '', notes: '' }
-const TIMES = ['Morning (9 AM – 12 PM)', 'Afternoon (12 PM – 4 PM)', 'Evening (4 PM – 8 PM)']
+const EMPTY = { name: '', phone: '', age: '', gender: '', notes: '' }
+const WEEKDAY = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
+const MONTH = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+
+const isoDate = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+
+// Next N days the doctor is open, skipping closed weekdays and closed dates.
+function availableDays(slots) {
+  const out = []
+  const today = new Date()
+  today.setHours(0, 0, 0, 0)
+  for (let i = 0; out.length < slots.daysAhead && i < 60; i++) {
+    const d = new Date(today)
+    d.setDate(today.getDate() + i)
+    const iso = isoDate(d)
+    if (!slots.openDays.includes(d.getDay())) continue
+    if (slots.closedDates.includes(iso)) continue
+    out.push({ iso, label: `${WEEKDAY[d.getDay()]}, ${d.getDate()} ${MONTH[d.getMonth()]}` })
+  }
+  return out
+}
 
 export default function BookingModal({ open, onClose, concerns, regionLabel }) {
   const [form, setForm] = useState(EMPTY)
+  const [date, setDate] = useState('')
+  const [slot, setSlot] = useState('')
   const [errors, setErrors] = useState({})
+  const days = useMemo(() => availableDays(CLINIC.slots), [])
 
   useEffect(() => {
     if (!open) return
@@ -22,12 +44,19 @@ export default function BookingModal({ open, onClose, concerns, regionLabel }) {
   if (!open) return null
 
   const set = (key) => (e) => setForm({ ...form, [key]: e.target.value })
+  const pickDate = (iso) => {
+    setDate(iso)
+    setSlot('')
+  }
+  const dayLabel = days.find((d) => d.iso === date)?.label
 
   const validate = () => {
     const err = {}
     if (form.name.trim().length < 2) err.name = 'Please enter your name.'
     if (!/^[6-9]\d{9}$/.test(form.phone.replace(/\s|-/g, ''))) err.phone = 'Enter a valid 10-digit mobile number.'
     if (concerns.length === 0) err.concerns = 'Select at least one concern on the body map or list.'
+    if (!date) err.date = 'Pick a date.'
+    if (date && !slot) err.slot = 'Pick a time slot.'
     setErrors(err)
     return Object.keys(err).length === 0
   }
@@ -48,8 +77,7 @@ export default function BookingModal({ open, onClose, concerns, regionLabel }) {
       form.gender && `Gender: ${form.gender}`,
       regionLabel && `Area: ${regionLabel}`,
       `Concerns: ${concerns.join('; ')}`,
-      form.date && `Preferred date: ${form.date}`,
-      form.time && `Preferred time: ${form.time}`,
+      `Preferred slot: ${dayLabel}, ${slot}`,
       form.notes.trim() && `Notes: ${form.notes.trim()}`,
     ].filter(Boolean)
     const url = `https://wa.me/${CLINIC.whatsapp}?text=${encodeURIComponent(lines.join('\n'))}`
@@ -62,9 +90,9 @@ export default function BookingModal({ open, onClose, concerns, regionLabel }) {
       <div className="modal" role="dialog" aria-modal="true" aria-labelledby="booking-title" onMouseDown={(e) => e.stopPropagation()}>
         <button className="modal-close" onClick={onClose} aria-label="Close">×</button>
         <div className="eyebrow">Book a consultation</div>
-        <h3 id="booking-title">Tell us a little about you</h3>
+        <h3 id="booking-title">Choose a day and time</h3>
         <p className="muted small">
-          Your request is sent to {CLINIC.doctor} on WhatsApp. This is a booking request, not a diagnosis.
+          Your request goes to {CLINIC.doctor} on WhatsApp. The clinic confirms your slot there. This is a booking request, not a diagnosis.
         </p>
 
         <div className="chips">
@@ -73,6 +101,44 @@ export default function BookingModal({ open, onClose, concerns, regionLabel }) {
         {errors.concerns && <p className="error">{errors.concerns}</p>}
 
         <form onSubmit={submit} noValidate>
+          <div className="slot-label">1. Pick a day</div>
+          <div className="day-grid" role="radiogroup" aria-label="Day">
+            {days.map((d) => (
+              <button
+                type="button"
+                key={d.iso}
+                role="radio"
+                aria-checked={date === d.iso}
+                className={`day ${date === d.iso ? 'on' : ''}`}
+                onClick={() => pickDate(d.iso)}
+              >
+                {d.label}
+              </button>
+            ))}
+          </div>
+          {errors.date && <span className="error">{errors.date}</span>}
+
+          <div className="slot-label">2. Pick a time</div>
+          {!date && <p className="muted small">Choose a day first.</p>}
+          {date && (
+            <div className="slot-grid" role="radiogroup" aria-label="Time">
+              {CLINIC.slots.times.map((t) => (
+                <button
+                  type="button"
+                  key={t}
+                  role="radio"
+                  aria-checked={slot === t}
+                  className={`slot ${slot === t ? 'on' : ''}`}
+                  onClick={() => setSlot(t)}
+                >
+                  {t}
+                </button>
+              ))}
+            </div>
+          )}
+          {errors.slot && <span className="error">{errors.slot}</span>}
+
+          <div className="slot-label">3. Your details</div>
           <div className="grid2">
             <label>
               Full name *
@@ -95,17 +161,6 @@ export default function BookingModal({ open, onClose, concerns, regionLabel }) {
                 <option>Female</option>
                 <option>Male</option>
                 <option>Other</option>
-              </select>
-            </label>
-            <label>
-              Preferred date
-              <input type="date" value={form.date} onChange={set('date')} min={new Date().toISOString().slice(0, 10)} />
-            </label>
-            <label>
-              Preferred time
-              <select value={form.time} onChange={set('time')}>
-                <option value="">Any time</option>
-                {TIMES.map((t) => <option key={t}>{t}</option>)}
               </select>
             </label>
           </div>
