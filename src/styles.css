@@ -201,10 +201,13 @@ footer .brand img { background: #fff; }
 @media (max-width: 640px) {
   section { padding: 56px 0; }
   .hero { padding: 40px 0 56px; }
-  .bodymap { height: 380px; }
+  .bodymap { height: 440px; }
   .pillars, .myths, .cond-grid, .grid2 { grid-template-columns: 1fr; }
   .brand small { display: none; }
-  .btn.small { padding: 9px 12px; }
+  .btn.small { padding: 9px 12px; font-size: 12px; white-space: nowrap; }
+  .brand strong { font-size: 13px; letter-spacing: 0.08em; white-space: nowrap; }
+  .brand img { height: 44px; width: 44px; }
+  .nav { gap: 10px; }
   .nav { height: 66px; }
   .contact-card dl { grid-template-columns: 1fr; }
 }

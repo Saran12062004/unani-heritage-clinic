@@ -190,7 +190,7 @@ export default function BodyMap({ selected, onSelect, onHoverChange }) {
 
   return (
     <div className="bodymap">
-      <Canvas camera={{ position: [0, 1.0, 3.1], fov: 36 }} dpr={[1, 2]}>
+      <Canvas camera={{ position: [0, 1.0, window.innerWidth < 640 ? 3.9 : 3.1], fov: 36 }} dpr={[1, 2]}>
         <hemisphereLight args={['#ffffff', '#e9efe9', 0.9]} />
         <directionalLight position={[2, 3, 4]} intensity={1.2} />
         <directionalLight position={[-3, 1.5, -2]} intensity={0.4} />
