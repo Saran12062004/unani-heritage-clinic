@@ -11,8 +11,6 @@ export const CLINIC = {
   email: null,
   // null = not confirmed yet; the site then asks visitors to call / WhatsApp for timings.
   hours: null,
-  // PIN for the staff dashboard (#/dashboard). Demo only: client-side PINs are not real security.
-  adminPin: '1234',
   // Booking slots. PLACEHOLDER until the doctor confirms the real timings.
   // Days use JS weekday numbers: 0 = Sunday ... 6 = Saturday.
   slots: {
