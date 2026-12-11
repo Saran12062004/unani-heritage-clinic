@@ -22,7 +22,7 @@ function exportCsv(rows) {
   const blob = new Blob([[head.join(','), ...lines].join('\n')], { type: 'text/csv' })
   const a = document.createElement('a')
   a.href = URL.createObjectURL(blob)
-  a.download = 'nature-medicure-bookings.csv'
+  a.download = 'unani-heritage-bookings.csv'
   a.click()
   URL.revokeObjectURL(a.href)
 }

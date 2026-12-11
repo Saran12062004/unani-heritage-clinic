@@ -1,6 +1,6 @@
 // Central place for clinic details. Verify every value before launch.
 export const CLINIC = {
-  name: 'Nature Medi-Cure',
+  name: 'Unani Heritage',
   tagline: 'Tradition · Knowledge · Tomorrow',
   doctor: 'Dr. H. Waseem Aathir, B.U.M.S.',
   doctorRole: 'Unani Physician',

@@ -15,14 +15,14 @@ const whatsappLink = CLINIC.whatsapp
 const FAQ = [
   {
     q: 'What is Unani medicine?',
-    a: 'Unani is a traditional system of medicine that developed over centuries across the Greek, Arab and Indian medical traditions. At Nature Medi-Cure it is practised through clinical consultation, a history of your symptoms and a treatment plan made for you.',
+    a: 'Unani is a traditional system of medicine that developed over centuries across the Greek, Arab and Indian medical traditions. At Unani Heritage it is practised through clinical consultation, a history of your symptoms and a treatment plan made for you.',
   },
   {
     q: 'How do I book a consultation?',
     a: 'Tap the area of the body that bothers you, tick the concerns that match, and send the request. Your details reach the clinic on WhatsApp. You can also message or call the clinic directly.',
   },
   {
-    q: 'Where is Nature Medi-Cure located?',
+    q: 'Where is Unani Heritage located?',
     a: `The clinic is in ${CLINIC.location}. Consultation timings are confirmed when you call or WhatsApp the clinic.`,
   },
   {
@@ -65,10 +65,9 @@ function Site() {
     <>
       <header className="site-header">
         <div className="wrap nav">
-          <a className="brand" href="#top" aria-label="Nature Medi-Cure home">
-            <img src="./logo.jpg" alt="Nature Medi-Cure logo" />
+          <a className="brand" href="#top" aria-label="Unani Heritage home">
             <span>
-              <strong>NATURE MEDI-CURE</strong>
+              <strong>UNANI HERITAGE</strong>
               <small>{CLINIC.tagline}</small>
             </span>
           </a>
@@ -171,7 +170,7 @@ function Site() {
               <div className="eyebrow">About the clinic</div>
               <h2>Traditional Unani care, explained clearly.</h2>
               <p className="lead">
-                Nature Medi-Cure is a Unani clinic in Pernambut, Tamil Nadu. It is led by a Unani physician, who
+                Unani Heritage is a Unani clinic in Pernambut, Tamil Nadu. It is led by a Unani physician, who
                 combines traditional Unani knowledge with careful consultation and follow-up.
               </p>
             </div>
@@ -273,8 +272,7 @@ function Site() {
       <footer>
         <div className="wrap foot">
           <div className="brand">
-            <img src="./logo.jpg" alt="" />
-            <span><strong>NATURE MEDI-CURE</strong><small>{CLINIC.tagline}</small></span>
+            <span><strong>UNANI HERITAGE</strong><small>{CLINIC.tagline}</small></span>
           </div>
           <p>Traditional Unani consultation in Pernambut, Tamil Nadu.</p>
         </div>
