@@ -91,7 +91,7 @@ p { margin: 0 0 14px; }
 
 .hero-figure { position: relative; }
 .bodymap {
-  position: relative; height: 480px; border-radius: 18px;
+  position: relative; height: auto; border-radius: 18px;
   background: radial-gradient(circle at 50% 35%, #ffffff 0%, #eef3ec 70%);
   border: 1px solid var(--line); overflow: hidden;
 }
@@ -193,7 +193,7 @@ footer .brand img { background: #fff; }
 
 /* responsive */
 @media (max-width: 960px) {
-  .hero-grid, .story-grid, .visit-grid { grid-template-columns: 1fr; gap: 36px; }
+  .hero-grid, .story-grid, .visit-grid { grid-template-columns: minmax(0, 1fr); gap: 36px; }
   .pillars { grid-template-columns: repeat(2, 1fr); }
   .cond-grid { grid-template-columns: repeat(2, 1fr); }
   .nav nav { display: none; }
@@ -201,7 +201,7 @@ footer .brand img { background: #fff; }
 @media (max-width: 640px) {
   section { padding: 56px 0; }
   .hero { padding: 40px 0 56px; }
-  .bodymap { height: 440px; }
+  .bodymap-viewer { min-height: 380px; }
   .pillars, .myths, .cond-grid, .grid2 { grid-template-columns: 1fr; }
   .brand small { display: none; }
   .btn.small { padding: 9px 12px; font-size: 12px; white-space: nowrap; }
@@ -211,3 +211,11 @@ footer .brand img { background: #fff; }
   .nav { height: 66px; }
   .contact-card dl { grid-template-columns: 1fr; }
 }
+
+/* anatomy viewer */
+.bodymap-viewer { --oa3d-accent: #b58b50; --oa3d-accent-deep: #8c6a36; --oa3d-surface: #ffffff; --oa3d-surface-sunken: #f6f8f6; --oa3d-border: #e3e9e4; --oa3d-text: #1c2a23; --oa3d-text-muted: #55645b; }
+.bodymap-viewer canvas { border-radius: 16px; }
+.model-credit { font: 11px/1.5 Arial, sans-serif; color: var(--muted); margin: 8px 4px 0; }
+.hero-grid > *, .story-grid > *, .visit-grid > *, .about-grid > *, .faq-wrap > * { min-width: 0; }
+.bodymap, .bodymap-viewer { max-width: 100%; }
+.oa3d-layers { flex-wrap: wrap; justify-content: center; }
