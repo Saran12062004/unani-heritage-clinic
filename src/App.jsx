@@ -170,7 +170,7 @@ export default function App() {
               <div className="eyebrow">About the clinic</div>
               <h2>Traditional Unani care, explained clearly.</h2>
               <p className="lead">
-                Nature Medi-Cure is a Unani clinic in Pernambut, Vellore district. It is led by a Unani physician, who
+                Nature Medi-Cure is a Unani clinic in Pernambut, Tamil Nadu. It is led by a Unani physician, who
                 combines traditional Unani knowledge with careful consultation and follow-up.
               </p>
             </div>
